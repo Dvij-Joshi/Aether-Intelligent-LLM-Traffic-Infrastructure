@@ -1,6 +1,6 @@
 {
   "name": "aether-gateway",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -10,13 +10,19 @@
     "start": "node --env-file-if-exists=.env server.js",
     "mock": "node mock.js",
     "build": "vite build web --outDir ../dist --emptyOutDir",
-    "test": "node --test"
+    "test": "node --test",
+    "test:acceptance": "node checks/acceptance.js",
+    "test:postgres": "node checks/postgres-outage.js",
+    "test:supabase": "node --env-file=.env checks/hosted.js",
+    "mock:backup": "node mock.js 4011"
   },
   "dependencies": {
+    "ioredis": "6.1.1",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "pg": "8.23.1",
     "vite": "8.4.1"
   }
 }
